@@ -1,8 +1,33 @@
+import LinkedList from "./linkedList.js";
+import Node from "./node.js";
+
 class HashMap {
+  #loadFactor;
+  #capacity;
+  #bucket;
+
   constructor() {
-    this.loadFactor = 0.75;
-    this.capacity = 16;
+    this.#loadFactor = 0.75;
+    this.#capacity = 16;
+    this.#bucket = new Array(this.capacity);
   }
+
+  get loadFactor() {
+    return this.loadFactor;
+  }
+
+  get capacity() {
+    return this.#capacity;
+  }
+
+  set bucket(bucket) {
+    this.#bucket = bucket;
+  }
+
+  get bucket() {
+    return this.#bucket;
+  }
+
   hash(key) {
     let hashCode = 0;
     const primeNumber = 31;
@@ -12,6 +37,41 @@ class HashMap {
     }
 
     return hashCode;
+  }
+
+  access(index) {
+    if (index < 0 || index > this.bucket.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
+    const accessedBucket = this.bucket[index];
+
+    return accessedBucket;
+  }
+
+  store(index, value) {
+    if (index < 0 || index > this.bucket.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
+    this.bucket[index] = value;
+  }
+
+  set(key, value) {
+    const hashCode = this.hash(key);
+    let accessedBucket = this.access(hashCode);
+
+    if (accessedBucket) {
+      const isContain = accessedBucket.contains(key);
+      if (isContain) {
+        accessedBucket.updateNode(key, value);
+      }
+      accessedBucket.append({ key: value });
+    }
+
+    const linkedList = new LinkedList();
+    const nodeValue = { [key]: value };
+    linkedList.append(nodeValue);
+
+    this.store(hashCode, linkedList);
   }
 }
 

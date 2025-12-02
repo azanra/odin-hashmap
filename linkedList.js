@@ -20,7 +20,7 @@ class LinkedList {
     if (temp === null) {
       const node = new Node();
       node.value = value;
-      this.#head = node;
+      this.head = node;
       return;
     }
 
@@ -51,6 +51,20 @@ class LinkedList {
     }
 
     return isContain;
+  }
+
+  updateNode(key, newValue) {
+    let temp = this.head;
+    if (temp === null) return;
+
+    while (temp !== null) {
+      const isFind = Object.keys(temp.value).find((val) => val === key);
+      if (isFind) {
+        temp.value = { [isFind]: newValue };
+        break;
+      }
+      temp = temp.nextNode;
+    }
   }
 }
 

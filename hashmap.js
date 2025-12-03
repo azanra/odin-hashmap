@@ -80,7 +80,7 @@ class HashMap {
 
     if (accessedBucket && accessedBucket.contains(key)) {
       const value = accessedBucket.get(key);
-      console.log(value);
+      console.log(`${key} has the value of ${value}`);
       return value;
     }
     console.log("There is no linked list on the bucket address");

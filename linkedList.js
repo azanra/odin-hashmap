@@ -66,6 +66,19 @@ class LinkedList {
       temp = temp.nextNode;
     }
   }
+
+  get(key) {
+    let temp = this.head;
+    if (temp === null) return;
+
+    while (temp !== null) {
+      const isFind = Object.keys(temp.value).find((val) => val === key);
+      if (isFind) {
+        return temp.value[isFind];
+      }
+      temp = temp.nextNode;
+    }
+  }
 }
 
 export default LinkedList;

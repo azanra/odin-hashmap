@@ -86,6 +86,19 @@ class HashMap {
     console.log("There is no linked list on the bucket address");
     return null;
   }
+
+  has(key) {
+    let isHave = false;
+    const hashCode = this.hash(key);
+    const accessedBucket = this.access(hashCode);
+
+    if (accessedBucket) {
+      isHave = accessedBucket.contains(key);
+      console.log(`is ${key} exist in the list?, ${isHave}`);
+    }
+
+    return isHave;
+  }
 }
 
 export default HashMap;

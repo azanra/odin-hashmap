@@ -6,3 +6,4 @@ console.log(test.bucket);
 
 test.set("Manon", "new");
 test.get("Manon");
+test.has("Manon");

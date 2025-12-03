@@ -5,3 +5,4 @@ test.set("Manon", "anon");
 console.log(test.bucket);
 
 test.set("Manon", "new");
+test.get("Manon");

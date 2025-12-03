@@ -57,7 +57,7 @@ class HashMap {
 
   set(key, value) {
     const hashCode = this.hash(key);
-    let accessedBucket = this.access(hashCode);
+    const accessedBucket = this.access(hashCode);
 
     if (accessedBucket) {
       const isContain = accessedBucket.contains(key);
@@ -72,6 +72,19 @@ class HashMap {
     linkedList.append(nodeValue);
 
     this.store(hashCode, linkedList);
+  }
+
+  get(key) {
+    const hashCode = this.hash(key);
+    const accessedBucket = this.access(hashCode);
+
+    if (accessedBucket && accessedBucket.contains(key)) {
+      const value = accessedBucket.get(key);
+      console.log(value);
+      return value;
+    }
+    console.log("There is no linked list on the bucket address");
+    return null;
   }
 }
 

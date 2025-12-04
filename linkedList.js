@@ -79,6 +79,26 @@ class LinkedList {
       temp = temp.nextNode;
     }
   }
+
+  remove(key) {
+    let previous = null;
+    let temp = this.head;
+    if (temp === null) return;
+
+    if (Object.keys(temp.value).find((val) => val === key)) {
+      this.head = null;
+      return;
+    }
+
+    while (temp !== null) {
+      if (Object.keys(temp.value).find((val) => val === key)) {
+        previous.nextNode = temp.nextNode;
+        break;
+      }
+      previous = temp;
+      temp = temp.nextNode;
+    }
+  }
 }
 
 export default LinkedList;

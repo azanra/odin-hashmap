@@ -99,6 +99,18 @@ class HashMap {
 
     return isHave;
   }
+  remove(key) {
+    let isRemoved = false;
+    const hashCode = this.hash(key);
+    const accessedBucket = this.access(hashCode);
+
+    if (accessedBucket && accessedBucket.contains(key)) {
+      accessedBucket.remove(key);
+      isRemoved = true;
+      return isRemoved;
+    }
+    return isRemoved;
+  }
 }
 
 export default HashMap;

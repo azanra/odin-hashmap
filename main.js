@@ -10,3 +10,6 @@ test.set("Manon", "new");
 test.get("Manon");
 test.has("Manon");
 test.length();
+
+test.clear();
+test.length();

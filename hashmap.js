@@ -123,6 +123,13 @@ class HashMap {
     console.log(`Amount of the stored keys in bucket is: ${keysAmount}`);
     return keysAmount;
   }
+
+  clear() {
+    this.bucket = new Array(this.capacity);
+    console.log(
+      `Clear the bucket, ${this.bucket} with length of ${this.bucket.length}`
+    );
+  }
 }
 
 export default HashMap;

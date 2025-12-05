@@ -112,6 +112,20 @@ class LinkedList {
 
     return totalLength;
   }
+
+  keys() {
+    let keysArr = [];
+    let temp = this.head;
+    if (temp === null) return null;
+
+    while (temp !== null) {
+      const currentKeys = Object.keys(temp.value);
+      keysArr = [...keysArr, ...currentKeys];
+      temp = temp.nextNode;
+    }
+
+    return keysArr;
+  }
 }
 
 export default LinkedList;

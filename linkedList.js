@@ -99,6 +99,19 @@ class LinkedList {
       temp = temp.nextNode;
     }
   }
+
+  size() {
+    let totalLength = 0;
+    let temp = this.head;
+    if (temp === null) return totalLength;
+
+    while (temp !== null) {
+      totalLength++;
+      temp = temp.nextNode;
+    }
+
+    return totalLength;
+  }
 }
 
 export default LinkedList;

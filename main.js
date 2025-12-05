@@ -11,5 +11,4 @@ test.get("Manon");
 test.has("Manon");
 test.length();
 
-test.clear();
-test.length();
+test.keys();

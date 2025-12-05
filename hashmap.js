@@ -130,6 +130,18 @@ class HashMap {
       `Clear the bucket, ${this.bucket} with length of ${this.bucket.length}`
     );
   }
+
+  keys() {
+    let keysArr = [];
+    this.bucket.forEach((item) => {
+      if (item) {
+        const currentItemKeys = item.keys();
+        if (currentItemKeys) keysArr = [...keysArr, ...currentItemKeys];
+      }
+    });
+
+    return keysArr;
+  }
 }
 
 export default HashMap;

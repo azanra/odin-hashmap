@@ -99,6 +99,7 @@ class HashMap {
 
     return isHave;
   }
+
   remove(key) {
     let isRemoved = false;
     const hashCode = this.hash(key);
@@ -110,6 +111,17 @@ class HashMap {
       return isRemoved;
     }
     return isRemoved;
+  }
+
+  length() {
+    const keysAmount = this.bucket.reduce((total, item) => {
+      if (item) {
+        return (total += item.size());
+      }
+    }, 0);
+
+    console.log(`Amount of the stored keys in bucket is: ${keysAmount}`);
+    return keysAmount;
   }
 }
 

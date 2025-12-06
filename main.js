@@ -12,3 +12,4 @@ test.has("Manon");
 test.length();
 
 test.keys();
+test.values()

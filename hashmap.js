@@ -140,7 +140,21 @@ class HashMap {
       }
     });
 
+    console.log(`All of the keys in the bucket ${keysArr}`);
     return keysArr;
+  }
+
+  values() {
+    let valueArr = [];
+    this.bucket.forEach((item) => {
+      if (item) {
+        const currentValues = item.values();
+        valueArr = [...valueArr, ...currentValues];
+      }
+    });
+
+    console.log(`All the values in the bucket ${valueArr}`);
+    return valueArr;
   }
 }
 

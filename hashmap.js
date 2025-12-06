@@ -156,6 +156,19 @@ class HashMap {
     console.log(`All the values in the bucket ${valueArr}`);
     return valueArr;
   }
+
+  entries() {
+    let keyValuePair = [];
+    this.bucket.forEach((item) => {
+      if (item) {
+        const keyValues = item.entries();
+        keyValuePair = [...keyValuePair, keyValues];
+      }
+    });
+
+    console.log(`All the key value pair in the bucket ${keyValuePair}`);
+    return keyValuePair;
+  }
 }
 
 export default HashMap;

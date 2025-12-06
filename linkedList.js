@@ -126,6 +126,21 @@ class LinkedList {
 
     return keysArr;
   }
+
+  values() {
+    let valueArr = [];
+    let temp = this.head;
+
+    if (temp === null) return null;
+
+    while (temp !== null) {
+      const currentValues = Object.values(temp.value);
+      valueArr = [...valueArr, ...currentValues];
+      temp = temp.nextNode;
+    }
+
+    return valueArr;
+  }
 }
 
 export default LinkedList;

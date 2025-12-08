@@ -1,10 +1,10 @@
 import LinkedList from "./linkedList.js";
-import Node from "./node.js";
 
 class HashMap {
   #loadFactor;
   #capacity;
   #bucket;
+  #hashCode;
 
   constructor() {
     this.#loadFactor = 0.75;
@@ -13,7 +13,7 @@ class HashMap {
   }
 
   get loadFactor() {
-    return this.loadFactor;
+    return this.#loadFactor;
   }
 
   get capacity() {
@@ -26,6 +26,25 @@ class HashMap {
 
   get bucket() {
     return this.#bucket;
+  }
+
+  get loadLevel() {
+    return this.capacity * this.loadFactor;
+  }
+
+  getFilledBucketAmount() {
+    const filledBucketAmount = this.bucket.reduce((total, item) => {
+      if (item) {
+        return (total += item.size());
+      }
+    }, 0);
+
+    console.log(`The amount of bucket that is filled is ${filledBucketAmount}`);
+    return filledBucketAmount;
+  }
+
+  isTimeToGrow() {
+    return this.getFilledBucketAmount() > this.loadLevel;
   }
 
   hash(key) {
@@ -62,9 +81,9 @@ class HashMap {
     if (accessedBucket) {
       const isContain = accessedBucket.contains(key);
       if (isContain) {
-        accessedBucket.updateNode(key, value);
+        return accessedBucket.updateNode(key, value);
       }
-      accessedBucket.append({ key: value });
+      return accessedBucket.append({ [key]: value });
     }
 
     const linkedList = new LinkedList();

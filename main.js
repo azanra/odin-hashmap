@@ -1,16 +1,19 @@
 import HashMap from "./hashmap.js";
 
 const test = new HashMap();
-test.set("Manon", "anon");
-test.set("Test", "this");
-test.set("owo", "kyu");
-console.log(test.bucket);
 
-test.set("Manon", "new");
-test.get("Manon");
-test.has("Manon");
-test.length();
+test.set("apple", "red");
+test.set("banana", "yellow");
+test.set("carrot", "orange");
+test.set("dog", "brown");
+test.set("elephant", "gray");
+test.set("frog", "green");
+test.set("grape", "purple");
+test.set("hat", "black");
+test.set("ice cream", "white");
+test.set("jacket", "blue");
+test.set("kite", "pink");
+test.set("lion", "golden");
 
-test.keys();
-test.values();
-test.entries();
+console.log(test.loadLevel);
+console.log(test.isTimeToGrow());

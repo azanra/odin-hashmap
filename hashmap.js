@@ -16,6 +16,10 @@ class HashMap {
     return this.#loadFactor;
   }
 
+  set capacity(capacity) {
+    this.#capacity = capacity;
+  }
+
   get capacity() {
     return this.#capacity;
   }
@@ -39,7 +43,6 @@ class HashMap {
       }
     }, 0);
 
-    console.log(`The amount of bucket that is filled is ${filledBucketAmount}`);
     return filledBucketAmount;
   }
 
@@ -74,6 +77,27 @@ class HashMap {
     this.bucket[index] = value;
   }
 
+  check() {
+    if (this.isTimeToGrow()) {
+      const oldBucket = this.bucket;
+      this.bucket = new Array(this.capacity * 2);
+      this.capacity = this.bucket.length;
+
+      oldBucket.forEach((item) => {
+        if (item) {
+          const nodeEntries = item.entries();
+
+          if (nodeEntries.length > 0) {
+            nodeEntries.forEach((entries) => {
+              const [keys, values] = entries;
+              this.set(keys, values);
+            });
+          }
+        }
+      });
+    }
+  }
+
   set(key, value) {
     const hashCode = this.hash(key);
     const accessedBucket = this.access(hashCode);
@@ -81,9 +105,12 @@ class HashMap {
     if (accessedBucket) {
       const isContain = accessedBucket.contains(key);
       if (isContain) {
-        return accessedBucket.updateNode(key, value);
+        accessedBucket.updateNode(key, value);
+        return;
       }
-      return accessedBucket.append({ [key]: value });
+      accessedBucket.append({ [key]: value });
+      this.check();
+      return;
     }
 
     const linkedList = new LinkedList();
@@ -91,6 +118,7 @@ class HashMap {
     linkedList.append(nodeValue);
 
     this.store(hashCode, linkedList);
+    this.check();
   }
 
   get(key) {

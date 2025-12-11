@@ -15,5 +15,26 @@ test.set("jacket", "blue");
 test.set("kite", "pink");
 test.set("lion", "golden");
 
-console.log(test.loadLevel);
-console.log(test.isTimeToGrow());
+console.log(`Current node in the bucket is ${test.getFilledBucketAmount()}`);
+console.log(`If current bucket need to grow: ${test.isTimeToGrow()}`);
+console.log(`The length of the bucket is ${test.capacity}`);
+console.log(`The bucket load level is ${test.loadLevel} \n`);
+
+test.set("apple", "blue");
+test.set("lion", "purple");
+
+console.log("------After Updating Value-------- \n");
+
+console.log(`Current node in the bucket is ${test.getFilledBucketAmount()}`);
+console.log(`If current bucket need to grow: ${test.isTimeToGrow()}`);
+console.log(`The length of the bucket is ${test.capacity}`);
+console.log(`The bucket load level is ${test.loadLevel} \n`);
+
+test.set("moon", "silver");
+
+console.log("---------After Adding New Value------- \n");
+
+console.log(`Current node in the bucket is ${test.getFilledBucketAmount()}`);
+console.log(`If current bucket need to grow: ${test.isTimeToGrow()}`);
+console.log(`The length of the bucket is ${test.capacity}`);
+console.log(`The bucket load level is ${test.loadLevel} \n`);

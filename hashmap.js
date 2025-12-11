@@ -141,9 +141,11 @@ class HashMap {
 
     if (accessedBucket) {
       isHave = accessedBucket.contains(key);
-      console.log(`is ${key} exist in the list?, ${isHave}`);
+      console.log(`${key} exist in the list?: ${isHave}`);
+      return isHave;
     }
 
+    console.log(`${key} don't exist in the list`);
     return isHave;
   }
 
@@ -155,8 +157,11 @@ class HashMap {
     if (accessedBucket && accessedBucket.contains(key)) {
       accessedBucket.remove(key);
       isRemoved = true;
+      console.log(`${key} is removed`);
       return isRemoved;
     }
+
+    console.log("key doesn't exist in the list");
     return isRemoved;
   }
 
@@ -196,7 +201,9 @@ class HashMap {
     this.bucket.forEach((item) => {
       if (item) {
         const currentValues = item.values();
-        valueArr = [...valueArr, ...currentValues];
+        if (currentValues) {
+          valueArr = [...valueArr, ...currentValues];
+        }
       }
     });
 

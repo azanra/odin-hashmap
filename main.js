@@ -38,3 +38,22 @@ console.log(`Current node in the bucket is ${test.getFilledBucketAmount()}`);
 console.log(`If current bucket need to grow: ${test.isTimeToGrow()}`);
 console.log(`The length of the bucket is ${test.capacity}`);
 console.log(`The bucket load level is ${test.loadLevel} \n`);
+
+test.set("moon", "gold");
+test.set("lion", "gold");
+
+console.log("------After Updating Value after expanding-------- \n");
+
+console.log(`Current node in the bucket is ${test.getFilledBucketAmount()}`);
+console.log(`If current bucket need to grow: ${test.isTimeToGrow()}`);
+console.log(`The length of the bucket is ${test.capacity}`);
+console.log(`The bucket load level is ${test.loadLevel} \n`);
+
+test.get("lion");
+test.has("apple");
+test.remove("kite");
+test.length();
+test.keys();
+test.values();
+test.entries();
+test.clear();

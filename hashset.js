@@ -80,6 +80,25 @@ class hashSet {
     linkedListSet.append(key);
     this.store(linkedListSet, hashCode);
   }
+
+  has(key) {
+    let isContain = false;
+    const hashCode = this.hash(key);
+    const accessedBucket = this.access(hashCode);
+
+    if (accessedBucket) {
+      const isListContain = accessedBucket.contains(key);
+
+      if (isListContain) {
+        isContain = isListContain;
+        console.log(`${key} is exist in the bucket \n`);
+        return isContain;
+      }
+    }
+
+    console.log(`${key} don't exist in the bucket \n`);
+    return isContain;
+  }
 }
 
 export default hashSet;

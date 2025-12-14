@@ -67,3 +67,6 @@ testSet.set("First");
 testSet.set("Second");
 testSet.set("First");
 testSet.set("frog");
+
+testSet.has("frog");
+testSet.has("Node");

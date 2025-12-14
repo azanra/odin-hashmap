@@ -179,7 +179,7 @@ class HashMap {
   clear() {
     this.bucket = new Array(this.capacity);
     console.log(
-      `Clear the bucket, ${this.bucket} with length of ${this.bucket.length}`
+      `Clear the bucket, ${this.bucket} with length of ${this.bucket.length}\n`
     );
   }
 

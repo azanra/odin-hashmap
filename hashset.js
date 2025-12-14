@@ -1,10 +1,14 @@
+import LinkedListSet from "./linkedListSet.js";
+
 class hashSet {
   #loadFactor;
   #capacity;
+  #bucket;
 
   constructor() {
     this.loadFactor = 0.75;
     this.capacity = 16;
+    this.bucket = new Array(this.capacity);
   }
 
   get loadFactor() {
@@ -23,6 +27,14 @@ class hashSet {
     this.#capacity = capacity;
   }
 
+  get bucket() {
+    return this.#bucket;
+  }
+
+  set bucket(bucket) {
+    this.#bucket = bucket;
+  }
+
   hash(key) {
     let hashCode = 0;
     const primeNumber = 31;
@@ -33,4 +45,41 @@ class hashSet {
 
     return hashCode;
   }
+
+  access(index) {
+    if (index < 0 || index > this.bucket.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
+
+    const currentBucket = this.bucket[index];
+    return currentBucket;
+  }
+
+  store(list, index) {
+    if (index < 0 || index > this.bucket.length) {
+      throw new Error(`Trying to access index out of bucket`);
+    }
+
+    this.bucket[index] = list;
+  }
+
+  set(key) {
+    const hashCode = this.hash(key);
+    const currentBucket = this.access(hashCode);
+    this.bucket;
+
+    if (currentBucket) {
+      const isContain = currentBucket.contains(key);
+      if (isContain) return;
+
+      currentBucket.append(key);
+      return;
+    }
+
+    const linkedListSet = new LinkedListSet();
+    linkedListSet.append(key);
+    this.store(linkedListSet, hashCode);
+  }
 }
+
+export default hashSet;

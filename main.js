@@ -1,4 +1,5 @@
 import HashMap from "./hashmap.js";
+import hashSet from "./hashset.js";
 
 const test = new HashMap();
 
@@ -58,4 +59,11 @@ test.values();
 test.entries();
 test.clear();
 
-console.log("===========================");
+console.log("===============HashSet============\n");
+
+const testSet = new hashSet();
+
+testSet.set("First");
+testSet.set("Second");
+testSet.set("First");
+testSet.set("frog");

@@ -99,6 +99,25 @@ class hashSet {
     console.log(`${key} don't exist in the bucket \n`);
     return isContain;
   }
+
+  remove(key) {
+    let isRemoved = false;
+    const hashCode = this.hash(key);
+    const accessedBucket = this.access(hashCode);
+
+    if (accessedBucket) {
+      const isContain = accessedBucket.contains(key);
+      if (isContain) {
+        accessedBucket.remove(key);
+        isRemoved = true;
+        console.log(`${key} is removed \n`);
+        return;
+      }
+    }
+
+    console.log(`${key} doesn't exist in the bucket \n`);
+    return isRemoved;
+  }
 }
 
 export default hashSet;

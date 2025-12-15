@@ -50,6 +50,26 @@ class LinkedListSet {
 
     return isContain;
   }
+
+  remove(value) {
+    let temp = this.head;
+    let previous = null;
+
+    if (temp === null) return;
+
+    if (temp.value === value) {
+      this.head = null;
+    }
+
+    while (temp !== null) {
+      if (temp.value === value) {
+        previous.nextNode = null;
+        break;
+      }
+      previous = temp;
+      temp = temp.nextNode;
+    }
+  }
 }
 
 export default LinkedListSet;

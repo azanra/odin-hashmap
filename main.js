@@ -75,3 +75,4 @@ testSet.remove("frog");
 testSet.remove("removed");
 
 testSet.length();
+testSet.clear();

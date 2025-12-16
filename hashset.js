@@ -127,8 +127,13 @@ class hashSet {
       }
     }, 0);
 
-    console.log(`The amount of stored keys in the set is ${storedKeys}`);
+    console.log(`The amount of stored keys in the set is ${storedKeys} \n`);
     return storedKeys;
+  }
+
+  clear() {
+    this.bucket = new Array(this.capacity);
+    console.log("All entries in the bucket are removed \n");
   }
 }
 

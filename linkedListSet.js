@@ -84,6 +84,20 @@ class LinkedListSet {
 
     return totalNodes;
   }
+
+  keys() {
+    const storedNode = [];
+    let temp = this.head;
+
+    if (temp === null) return storedNode;
+
+    while (temp !== null) {
+      storedNode.push(temp.value);
+      temp = temp.nextNode;
+    }
+
+    return storedNode;
+  }
 }
 
 export default LinkedListSet;

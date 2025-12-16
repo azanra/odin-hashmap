@@ -71,8 +71,10 @@ testSet.set("frog");
 testSet.has("frog");
 testSet.has("Node");
 
-testSet.remove("frog");
+// testSet.remove("frog");
 testSet.remove("removed");
 
 testSet.length();
-testSet.clear();
+// testSet.clear();
+
+testSet.keys();

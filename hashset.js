@@ -135,6 +135,21 @@ class hashSet {
     this.bucket = new Array(this.capacity);
     console.log("All entries in the bucket are removed \n");
   }
+
+  keys() {
+    let storedKeys = [];
+    this.bucket.forEach((item) => {
+      if (item) {
+        const storedNode = item.keys();
+        if (storedNode) {
+          storedKeys = [...storedKeys, ...storedNode];
+        }
+      }
+    });
+
+    console.log(`All the keys inside the bucket are ${storedKeys} \n`);
+    return storedKeys;
+  }
 }
 
 export default hashSet;

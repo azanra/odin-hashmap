@@ -70,6 +70,20 @@ class LinkedListSet {
       temp = temp.nextNode;
     }
   }
+
+  size() {
+    let totalNodes = 0;
+    let temp = this.head;
+
+    if (temp === null) return totalNodes;
+
+    while (temp !== null) {
+      totalNodes++;
+      temp = temp.nextNode;
+    }
+
+    return totalNodes;
+  }
 }
 
 export default LinkedListSet;

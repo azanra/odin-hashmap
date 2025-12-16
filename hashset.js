@@ -118,6 +118,18 @@ class hashSet {
     console.log(`${key} doesn't exist in the bucket \n`);
     return isRemoved;
   }
+
+  length() {
+    const storedKeys = this.bucket.reduce((total, item) => {
+      if (item) {
+        const totalNodes = item.size();
+        return (total += totalNodes);
+      }
+    }, 0);
+
+    console.log(`The amount of stored keys in the set is ${storedKeys}`);
+    return storedKeys;
+  }
 }
 
 export default hashSet;

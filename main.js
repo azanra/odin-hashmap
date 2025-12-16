@@ -73,3 +73,5 @@ testSet.has("Node");
 
 testSet.remove("frog");
 testSet.remove("removed");
+
+testSet.length();

@@ -35,6 +35,10 @@ class hashSet {
     this.#bucket = bucket;
   }
 
+  get loadLevel() {
+    return this.capacity * this.loadFactor;
+  }
+
   hash(key) {
     let hashCode = 0;
     const primeNumber = 31;
@@ -63,6 +67,31 @@ class hashSet {
     this.bucket[index] = list;
   }
 
+  isItTimeToGrow() {
+    const currentLength = this.length();
+    return currentLength > this.loadLevel;
+  }
+
+  check() {
+    if (this.isItTimeToGrow()) {
+      const existingBucket = this.bucket;
+      this.bucket = new Array(this.capacity * 2);
+      this.capacity = this.bucket.length;
+
+      existingBucket.forEach((item) => {
+        if (item) {
+          const currentKeys = item.keys();
+
+          if (currentKeys.length > 0) {
+            currentKeys.forEach((key) => {
+              this.set(key);
+            });
+          }
+        }
+      });
+    }
+  }
+
   set(key) {
     const hashCode = this.hash(key);
     const currentBucket = this.access(hashCode);
@@ -73,12 +102,14 @@ class hashSet {
       if (isContain) return;
 
       currentBucket.append(key);
+      this.check();
       return;
     }
 
     const linkedListSet = new LinkedListSet();
     linkedListSet.append(key);
     this.store(linkedListSet, hashCode);
+    this.check();
   }
 
   has(key) {

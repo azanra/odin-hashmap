@@ -59,6 +59,7 @@ class LinkedListSet {
 
     if (temp.value === value) {
       this.head = null;
+      return;
     }
 
     while (temp !== null) {

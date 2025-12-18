@@ -71,10 +71,78 @@ testSet.set("frog");
 testSet.has("frog");
 testSet.has("Node");
 
-// testSet.remove("frog");
+testSet.remove("frog");
 testSet.remove("removed");
 
 testSet.length();
-// testSet.clear();
-
 testSet.keys();
+
+testSet.clear();
+
+console.log("===============HashSet Testing============\n");
+
+testSet.set("apple");
+testSet.set("banana");
+testSet.set("carrot");
+testSet.set("dog");
+testSet.set("elephant");
+testSet.set("frog");
+testSet.set("grape");
+testSet.set("hat");
+testSet.set("ice cream");
+testSet.set("jacket");
+testSet.set("kite");
+testSet.set("lion");
+
+console.log(`Bucket load level ${testSet.loadLevel} \n`);
+console.log(`Bucket current size ${testSet.capacity} \n`);
+testSet.length();
+console.log(`Is it time to grow?, ${testSet.isItTimeToGrow()} \n`);
+
+console.log("=======After overwriting nodes========= \n");
+
+testSet.set("dog");
+testSet.set("hat");
+
+console.log(`Bucket load level ${testSet.loadLevel} \n`);
+console.log(`Bucket current size ${testSet.capacity} \n`);
+testSet.length();
+console.log(`Is it time to grow?, ${testSet.isItTimeToGrow()} \n`);
+
+console.log(`======After adding new nodes======== \n`);
+testSet.set("moon");
+
+console.log(`Bucket load level ${testSet.loadLevel} \n`);
+console.log(`Bucket current size ${testSet.capacity} \n`);
+testSet.length();
+console.log(`Is it time to grow?, ${testSet.isItTimeToGrow()} \n`);
+
+console.log(`======After growing and overwrite======== \n`);
+
+testSet.set("ice cream");
+testSet.set("jacket");
+
+console.log(`Bucket load level ${testSet.loadLevel} \n`);
+console.log(`Bucket current size ${testSet.capacity} \n`);
+testSet.length();
+console.log(`Is it time to grow?, ${testSet.isItTimeToGrow()} \n`);
+
+testSet.has("moon");
+testSet.has("elephant");
+testSet.has("test");
+
+testSet.length();
+testSet.keys();
+
+testSet.remove("frog");
+testSet.remove("one");
+
+testSet.length();
+testSet.keys();
+
+console.log(`======After growing and removing======== \n`);
+
+console.log(`Bucket load level ${testSet.loadLevel} \n`);
+console.log(`Bucket current size ${testSet.capacity} \n`);
+testSet.length();
+console.log(`Is it time to grow?, ${testSet.isItTimeToGrow()} \n`);
